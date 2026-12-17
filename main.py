@@ -2,9 +2,9 @@ import os
 from pathlib import Path
 
 ENTRY = (
-    "Formula: [Name], [trigger] at [company] — how [peer] "
-    "[result + timeframe]\n"
-    "Example: Maya, six new SDRs at Acme — how Loop booked "
+    "Formula: [Name], saw [trigger] at [company] — how [peer] "
+    "got [result] in [timeframe]\n"
+    "Example: Maya, saw six new SDRs at Acme — how Loop got "
     "31 meetings in 30 days"
 )
 
@@ -17,7 +17,7 @@ def validate(text: str) -> str:
     assert text.startswith("Formula: "), "formula line must come first"
     assert "\nExample: " in text, "filled example line must follow"
     formula, example = text.split("\n", 1)
-    for slot in ("[Name]", "[trigger]", "[company]", "[peer]"):
+    for slot in ("[Name]", "[trigger]", "[company]", "[peer]", "[result]", "[timeframe]"):
         assert slot in formula, f"formula is missing the {slot} slot"
     assert "[" not in example, "example must be filled, with no slots left"
     return text
@@ -25,7 +25,11 @@ def validate(text: str) -> str:
 
 def main() -> None:
     text = validate(ENTRY)
-    output_dir = Path(os.environ.get("OUTPUT_DIR", "/output"))
+    output_dir = Path(
+        os.environ.get("MAKEFUN_OUTPUT_DIR")
+        or os.environ.get("OUTPUT_DIR")
+        or "/output"
+    )
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "entry.txt").write_text(text + "\n", encoding="utf-8")
 

@@ -6,8 +6,8 @@
 
 One reusable cold-email subject-line formula plus one filled example, under 40 words total. The formula front-loads the recipient, a concrete trigger at their company, and a peer's measurable result in a timeframe — personal relevance first, proof second, no spam gimmick.
 
-> Formula: [Name], [trigger] at [company] — how [peer] [result + timeframe]
-> Example: Maya, six new SDRs at Acme — how Loop booked 31 meetings in 30 days
+> Formula: [Name], saw [trigger] at [company] — how [peer] got [result] in [timeframe]
+> Example: Maya, saw six new SDRs at Acme — how Loop got 31 meetings in 30 days
 
 ## Run it
 
